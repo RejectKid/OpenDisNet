@@ -8,6 +8,10 @@
     <!-- .NET 11 runtime support requires the 0.16 preview until a stable release ships. -->
     <PackageReference Include="BenchmarkDotNet" Version="0.16.0-preview.2" />
   </ItemGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net8.0' Or '$(TargetFramework)' == 'net9.0'">
+    <!-- Override BenchmarkDotNet's vulnerable JSON package on these targets. -->
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
+  </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\..\src\OpenDisNet\OpenDisNet.csproj" />
   </ItemGroup>
